@@ -8,7 +8,7 @@
 |---|---|---|
 | User | Abstraite | Utilisateur de l'application (attributs communs), détaillée dans le morceau M5 |
 | Client | Concrète | Utilisateur qui consulte, réserve et récupère des paniers |
-| Commercant | Concrète | Utilisateur qui publie et gère des paniers, possède des points |
+| Commerçant | Concrète | Utilisateur qui publie et gère des paniers, possède des points |
 | Panier | Abstraite | Panier d'invendus, base commune des 3 types de paniers |
 | PanierGratuit | Concrète | Panier dont le prix est initialisé à 0 |
 | PanierReduit | Concrète | Panier avec une remise sur le prix initial |
@@ -24,7 +24,7 @@
 |---|---|---|
 | User | # id : Integer, # name : String, # email : String, # password : String, # address : String | + getRoleLibelle() : String |
 | Client | (hérités de User) | |
-| Commercant | - points : Integer | |
+| Commerçant | - points : Integer | |
 | Panier | # id : Integer, # prixInitial : Double, # prix : Double, # heureLimite : Date, # statut : String, / poidsTotal : Double | + calculerPrix() : Double |
 | PanierGratuit | (aucun, prix initialisé à 0 dans le constructeur) | |
 | PanierReduit | - tauxRemise : Double | + calculerPrix() : Double |
@@ -37,7 +37,7 @@
 ## Héritage
 
 - Client → User
-- Commercant → User
+- Commerçant → User
 - PanierGratuit → Panier
 - PanierReduit → Panier
 - PanierFlash → PanierReduit (3 niveaux : Panier, PanierReduit, PanierFlash)
@@ -51,7 +51,7 @@
 
 | Association | Côté gauche | Nom | Côté droit | Type |
 |---|---|---|---|---|
-| Commercant – Panier | 1 | publie | 0..* | association simple |
+| Commerçant – Panier | 1 | publie | 0..* | association simple |
 | Panier – Produit | 1 | contient | 1..* | composition (losange plein côté Panier) |
 | Client – Reservation | 1 | effectue | 0..* | association simple |
 | Reservation – Panier | 0..1 | concerne | 1 | association simple |
