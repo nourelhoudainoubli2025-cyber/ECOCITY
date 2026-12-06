@@ -1,4 +1,4 @@
-# Diagramme de classes : paniers
+# Diagramme de classes
 
 ![Diagramme-de-classes.png](../diagrammes/Diagramme-de-classes.png)
 
@@ -72,27 +72,27 @@
 
 | Classe | Type | Rôle |
 |---|---|---|
-| IGestionPaniers | Interface | Contrat CRUD pour publier (BF3), modifier (BF4) et retirer (BF5) des paniers |
-| IGestionUtilisateurs | Interface | Contrat CRUD pour inscrire (BF1) et gérer les utilisateurs |
-| IGestionReservations | Interface | Contrat CRUD pour créer (BF9) et annuler (BF10) des réservations |
-| GestionPaniers | Concrète | Gère les paniers : CRUD, liste des paniers disponibles (BF8), paniers d'un commerçant (BF6), expiration des paniers |
-| GestionUtilisateurs | Concrète | Gère les comptes : CRUD, connexion par pseudo (BF2), vérification de l'unicité du pseudo |
-| GestionReservations | Concrète | Gère les réservations : CRUD, réservation avec la limite de 3 réservations actives, confirmation du retrait (BF7) |
+| IGestionPaniers | Interface | Contrat de gestion des paniers : CRUD, paniers disponibles (BF8), paniers d'un commerçant (BF6), expiration |
+| IGestionUtilisateurs | Interface | Contrat de gestion des comptes : CRUD, inscription (BF1), connexion (BF2) |
+| IGestionReservations | Interface | Contrat de gestion des réservations : CRUD, réservation (BF9), confirmation du retrait (BF7) |
+| GestionPaniers | Concrète | Gère la liste des paniers (publier, modifier, retirer, lister) |
+| GestionUtilisateurs | Concrète | Gère la liste des utilisateurs : inscription, connexion par pseudo, unicité du pseudo |
+| GestionReservations | Concrète | Gère la liste des réservations : réservation avec la limite de 3 réservations actives, annulation (BF10), confirmation du retrait |
 | ServiceCsv | Concrète | Lit et écrit les fichiers CSV de données et écrit le fichier d'export du bilan (BF12) |
 
 ### Attributs et méthodes
 
-Les trois interfaces de gestion ont le même contrat CRUD, appliqué à leur type : `ajouter`, `modifier`, `supprimer(id)`, `rechercher(id)` et `lister()`. Chaque gestionnaire redéfinit ces cinq méthodes pour son type ; le tableau ne liste que ses méthodes propres.
+Chaque classe de gestion implémente toutes les méthodes de son interface ; les méthodes sont donc listées en entier pour l'interface et pour la classe.
 
 | Classe | Attributs | Méthodes |
 |---|---|---|
-| IGestionPaniers | (aucun) | + ajouter(p : Panier) : void, + modifier(p : Panier) : void, + supprimer(id : Integer) : void, + rechercher(id : Integer) : Panier, + lister() : List<Panier> |
-| IGestionUtilisateurs | (aucun) | + ajouter(u : User) : void, + modifier(u : User) : void, + supprimer(id : Integer) : void, + rechercher(id : Integer) : User, + lister() : List<User> |
-| IGestionReservations | (aucun) | + ajouter(r : Reservation) : void, + modifier(r : Reservation) : void, + supprimer(id : Integer) : void, + rechercher(id : Integer) : Reservation, + lister() : List<Reservation> |
-| GestionPaniers | (aucun) | + les 5 méthodes de IGestionPaniers, + listerDisponibles() : List<Panier>, + listerParCommercant(c : Commerçant) : List<Panier>, + mettreAJourExpirations() : void |
-| GestionUtilisateurs | (aucun) | + les 5 méthodes de IGestionUtilisateurs, + seConnecter(pseudo : String, motDePasse : String) : User, + pseudoExiste(pseudo : String) : Boolean |
-| GestionReservations | - {static} MAX_RESERVATIONS : Integer = 3 | + les 5 méthodes de IGestionReservations, + reserver(c : Client, p : Panier) : Reservation, + confirmerRetrait(r : Reservation) : void, + listerParClient(c : Client) : List<Reservation>, + compterActives(c : Client) : Integer |
-| ServiceCsv | - dossierDonnees : String, - {static} EN_TETE_EXPORT : String | + chargerUtilisateurs() : List<User>, + sauvegarderUtilisateurs(liste : List<User>) : void, + chargerPaniers() : List<Panier>, + sauvegarderPaniers(liste : List<Panier>) : void, + chargerReservations() : List<Reservation>, + sauvegarderReservations(liste : List<Reservation>) : void, + exporterBilan(lignes : List<Exportable>, chemin : String) : void |
+| IGestionPaniers | (aucun) | + ajouter(p : Panier) : void, + modifier(p : Panier) : void, + supprimer(id : Integer) : void, + rechercher(id : Integer) : Panier, + lister() : ArrayList<Panier>, + listerDisponibles() : ArrayList<Panier>, + listerParCommercant(c : Commerçant) : ArrayList<Panier>, + mettreAJourExpirations() : void |
+| IGestionUtilisateurs | (aucun) | + ajouter(u : User) : void, + modifier(u : User) : void, + supprimer(id : Integer) : void, + rechercher(id : Integer) : User, + lister() : ArrayList<User>, + seConnecter(pseudo : String, motDePasse : String) : User, + pseudoExiste(pseudo : String) : Boolean |
+| IGestionReservations | (aucun) | + ajouter(r : Reservation) : void, + modifier(r : Reservation) : void, + supprimer(id : Integer) : void, + rechercher(id : Integer) : Reservation, + lister() : ArrayList<Reservation>, + reserver(c : Client, p : Panier) : Reservation, + confirmerRetrait(r : Reservation) : void, + listerParClient(c : Client) : ArrayList<Reservation>, + compterActives(c : Client) : Integer |
+| GestionPaniers | - paniers : ArrayList<Panier> | + ajouter(p : Panier) : void, + modifier(p : Panier) : void, + supprimer(id : Integer) : void, + rechercher(id : Integer) : Panier, + lister() : ArrayList<Panier>, + listerDisponibles() : ArrayList<Panier>, + listerParCommercant(c : Commerçant) : ArrayList<Panier>, + mettreAJourExpirations() : void |
+| GestionUtilisateurs | - utilisateurs : ArrayList<User> | + ajouter(u : User) : void, + modifier(u : User) : void, + supprimer(id : Integer) : void, + rechercher(id : Integer) : User, + lister() : ArrayList<User>, + seConnecter(pseudo : String, motDePasse : String) : User, + pseudoExiste(pseudo : String) : Boolean |
+| GestionReservations | - reservations : ArrayList<Reservation>, - {static} MAX_RESERVATIONS : Integer = 3 | + ajouter(r : Reservation) : void, + modifier(r : Reservation) : void, + supprimer(id : Integer) : void, + rechercher(id : Integer) : Reservation, + lister() : ArrayList<Reservation>, + reserver(c : Client, p : Panier) : Reservation, + confirmerRetrait(r : Reservation) : void, + listerParClient(c : Client) : ArrayList<Reservation>, + compterActives(c : Client) : Integer |
+| ServiceCsv | - dossierDonnees : String, - {static} EN_TETE_EXPORT : String | + chargerUtilisateurs() : ArrayList<User>, + sauvegarderUtilisateurs(liste : ArrayList<User>) : void, + chargerPaniers() : ArrayList<Panier>, + sauvegarderPaniers(liste : ArrayList<Panier>) : void, + chargerReservations() : ArrayList<Reservation>, + sauvegarderReservations(liste : ArrayList<Reservation>) : void, + exporterBilan(lignes : ArrayList<Exportable>, chemin : String) : void |
 
 ### Implémentation des interfaces
 
@@ -114,12 +114,13 @@ Les trois interfaces de gestion ont le même contrat CRUD, appliqué à leur typ
 | GestionUtilisateurs – ServiceCsv | 1 | utilise | 1 | association simple |
 | GestionReservations – ServiceCsv | 1 | utilise | 1 | association simple |
 
-`ServiceCsv` dépend aussi de l'interface `Exportable` (flèche en pointillés « exporte ») : `exporterBilan` reçoit une `List<Exportable>`.
+`ServiceCsv` dépend aussi de l'interface `Exportable` (flèche en pointillés « exporte ») : `exporterBilan` reçoit une `ArrayList<Exportable>`.
 
 ### Remarques
 
 - Le package s'appelle `control` (architecture MVC : `models`, `view`, `control`).
-- Les listes d'objets gérées (paniers, utilisateurs, réservations) ne sont pas répétées comme attributs : elles sont portées par les associations « gère 0..* ».
+- Chaque gestionnaire conserve ses objets dans une `ArrayList`, comme dans le TP ; l'association « gère 0..* » indique le type des objets gérés.
+- Les interfaces de gestion contiennent toutes les méthodes publiques de leur gestionnaire : un `IGestionPaniers g = new GestionPaniers();` peut donc appeler `listerDisponibles()`.
 - `reserver` vérifie que le panier est réservable (`Panier.estReservable()`) et que `compterActives(c)` est inférieur à `MAX_RESERVATIONS` ; sinon la réservation est refusée.
 - `confirmerRetrait` appelle `Reservation.confirmerRetrait()`, puis ajoute au client les points de `Reservation.calculerPointsGagnes()` (10 points + 1 par kg) et son impact. Les points ne sont attribués qu'à ce moment.
 - L'annulation d'une réservation utilise `Reservation.annuler()` puis `supprimer(id)`.
