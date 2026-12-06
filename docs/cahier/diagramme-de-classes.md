@@ -1,6 +1,6 @@
 # Diagramme de classes : paniers
 
-![Diagramme de classes des paniers](../diagrammes/Diagramme-de-classes.png)
+![Diagramme-de-classes.png](../diagrammes/Diagramme-de-classes.png)
 
 ## Classes du diagramme
 
