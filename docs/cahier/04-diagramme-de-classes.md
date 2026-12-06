@@ -25,7 +25,7 @@
 | User | # id : Integer, # pseudo : String, # motDePasse : String | + verifierMotDePasse(saisie : String) : Boolean, + getRoleLibelle() : String *(abstraite)* |
 | Client | - points : Integer, - kgSauves : Double, - co2Evite : Double, - economies : Double | + ajouterPoints(nb : Integer) : void, + ajouterImpact(kg : Double, co2 : Double, economie : Double) : void, + getRoleLibelle() : String, + calculerKgSauves() : Double, + calculerCO2Evite() : Double, + toCsv() : String |
 | Commerçant | - nomCommerce : String, - adresse : String | + getRoleLibelle() : String |
-| Panier | # id : Integer, # prixInitial : Double, # heureLimite : Date, # statut : String, # /poidsTotal : Double | + ajouterProduit(p : Produit) : void, + retirerProduit(p : Produit) : void, + calculerPrix() : Double *(abstraite)*, + estReservable() : Boolean, + verifierExpiration() : void, + calculerKgSauves() : Double, + calculerCO2Evite() : Double, + toCsv() : String |
+| Panier | # id : Integer, # prixInitial : Double, # heureLimite : Datetime, # statut : String, # /poidsTotal : Double | + ajouterProduit(p : Produit) : void, + retirerProduit(p : Produit) : void, + calculerPrix() : Double *(abstraite)*, + estReservable() : Boolean, + verifierExpiration() : void, + calculerKgSauves() : Double, + calculerCO2Evite() : Double, + toCsv() : String |
 | PanierGratuit | (aucun) | + calculerPrix() : Double |
 | PanierReduit | # tauxRemise : Double | + calculerPrix() : Double |
 | PanierFlash | - tauxRemiseSupp : Double, - fenetreHeures : Integer | + estEnPeriodeFlash() : Boolean, + calculerPrix() : Double |
@@ -36,8 +36,8 @@
 
 ## Héritage
 
-- Client → User *(à compléter par M5)*
-- Commerçant → User *(à compléter par M5)*
+- Client → User
+- Commerçant → User
 - PanierGratuit → Panier
 - PanierReduit → Panier
 - PanierFlash → PanierReduit (3 niveaux : Panier, PanierReduit, PanierFlash)
@@ -93,11 +93,6 @@ Les trois interfaces de gestion ont le même contrat CRUD, appliqué à leur typ
 | GestionUtilisateurs | (aucun) | + les 5 méthodes de IGestionUtilisateurs, + seConnecter(pseudo : String, motDePasse : String) : User, + pseudoExiste(pseudo : String) : Boolean |
 | GestionReservations | - {static} MAX_RESERVATIONS : Integer = 3 | + les 5 méthodes de IGestionReservations, + reserver(c : Client, p : Panier) : Reservation, + confirmerRetrait(r : Reservation) : void, + listerParClient(c : Client) : List<Reservation>, + compterActives(c : Client) : Integer |
 | ServiceCsv | - dossierDonnees : String, - {static} EN_TETE_EXPORT : String | + chargerUtilisateurs() : List<User>, + sauvegarderUtilisateurs(liste : List<User>) : void, + chargerPaniers() : List<Panier>, + sauvegarderPaniers(liste : List<Panier>) : void, + chargerReservations() : List<Reservation>, + sauvegarderReservations(liste : List<Reservation>) : void, + exporterBilan(lignes : List<Exportable>, chemin : String) : void |
-
-### Héritage
-
-- Client → User
-- Commerçant → User
 
 ### Implémentation des interfaces
 
