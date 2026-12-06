@@ -122,7 +122,27 @@ Les règles de gestion de l'application SauvePanier sont les suivantes :
 | BNF7 | Persistance | Données sauvegardées automatiquement dans des fichiers CSV et rechargées au lancement. |
 | BNF8 | Sécurité (limitée) | Mot de passe masqué à la saisie ; protection avancée hors périmètre. |
 
-## 7. Sources
+# 5. Répartition des tâches entre les membres de l'équipe
+
+Afin d'assurer une organisation claire et une contribution équilibrée, les tâches de conception du projet SauvePanier ont été réparties entre les cinq membres de l'équipe.
+
+| Membre | Conception (COO) | Développement (POO) |
+|---|---|---|
+| **Inoubli Nourelhoude** | **M1 :** Présentation du projet, analyse des besoins fonctionnels et non fonctionnels, règles de gestion et sources documentaires. Responsable également de l'assemblage final du cahier de conception, de la relecture et de l'exportation en PDF. | À compléter |
+| **Fersi Naores** | **M2 :** Réalisation du diagramme général de cas d'utilisation. | À compléter |
+| **Hadil Ben Yahmed** | **M3 :** Réalisation du diagramme de séquence « Réserver un panier », du diagramme de classes du package `view` et du tableau de répartition des tâches. | À compléter |
+| **Malek Magroun** | **M4 :** Réalisation du diagramme de classes relatif aux paniers et à leurs éléments associés (7 classes). | À compléter |
+| **Neji Maatoug** | **M5 :** Réalisation du diagramme de classes relatif aux utilisateurs, aux interfaces et au package `control`. | À compléter |
+
+### Tâches transversales
+
+L'assemblage final du cahier de conception est assuré par Inoubli Nourelhoude. Cette tâche comprend :
+- Le regroupement des différentes parties dans un document unique.
+- L'intégration des diagrammes et de leurs illustrations.
+- La relecture et la vérification de la cohérence du document.
+- L'exportation du cahier final au format PDF.
+
+## 6. Sources
 
 1. **Programme des Nations Unies pour l'environnement (PNUE). (2024).** *Food Waste Index Report 2024*. Rapport sur les estimations du gaspillage alimentaire dans le monde.  
    https://wedocs.unep.org/handle/20.500.11822/45230
