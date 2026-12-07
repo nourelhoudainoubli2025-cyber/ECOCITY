@@ -1,8 +1,8 @@
 # 3. Diagramme de cas d'utilisation
 
-![Diagramme de cas d'utilisation](../diagrammes/cas-utilisation.png)
 
-## Acteurs
+
+##  Acteurs
 
 | Acteur | Type | Rôle |
 |---|---|---|
@@ -10,7 +10,7 @@
 | Commerçant | Principal | Publie et gère des paniers, confirme les retraits |
 | Système des fichiers du pc | Secondaire | Reçoit le fichier bilan |
 
-## Cas d'utilisation
+## 3.2 Cas d'utilisation
 
 | Cas d'utilisation | Acteur(s) | Relation |
 |---|---|---|
