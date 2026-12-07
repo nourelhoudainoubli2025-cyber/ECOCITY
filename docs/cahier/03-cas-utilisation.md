@@ -11,7 +11,7 @@
 | Commerçant | Principal | Publie et gère des paniers, confirme les retraits |
 | Système des fichiers du pc | Secondaire | Reçoit le fichier bilan |
 
-## 3.2 Cas d'utilisation
+##  Cas d'utilisation
 
 | Cas d'utilisation | Acteur(s) | Relation |
 |---|---|---|
