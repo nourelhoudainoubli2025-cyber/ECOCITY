@@ -12,7 +12,7 @@ NOWASTE est une application qui donne une seconde vie aux invendus alimentaires,
 
 ## Fonctionnalités
 
-- Trois profils d'utilisateurs : client, commerçant, association.
+- Quatre profils d'utilisateurs : client, commerçant, association, recycleur.
 - Des paniers gratuits, à prix réduit ou flash.
 - Un accès prioritaire pour les associations.
 - Un code de retrait validé par le commerçant.
