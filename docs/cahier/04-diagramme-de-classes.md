@@ -1,6 +1,6 @@
 # Diagramme de classes
 
-![Diagramme-de-classes.png](../diagrammes/Diagramme-de-classes.png)
+![Diagramme de classes M4](../diagrammes/Diagramme_de_classes_M4.png)
 
 ## Classes du diagramme
 
