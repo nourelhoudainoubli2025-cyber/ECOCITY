@@ -1,6 +1,6 @@
 # 3. Diagramme de cas d'utilisation
 
-![cas-utilisation.drawio .png](../diagrammes/cas-utilisation.drawio.png)
+![Diagramme de cas d'utilisation.drawio .png](../diagrammes/Diagramme de cas d'utilisation.drawio.png)
 
 
 ##  Acteurs
