@@ -43,7 +43,7 @@
 
 | Association | Côté gauche | Nom | Côté droit | Type |
 |---|---|---|---|---|
-| Commerçant – Panier | 1 | publie | 0..* | association simple |
+| Commercant – Panier | 1 | publie | 0..* | association simple |
 | Panier – Produit | 1 | contient | 1..* | composition (losange plein côté Panier) |
 | Beneficiaire – Reservation | 1 | effectue | 0..* | association simple |
 | Reservation – Panier | 0..* | concerne | 1 | association simple |
@@ -59,7 +59,7 @@
 
 ## 4.2 Utilisateurs
 
-![Diagramme des utilisateurs et du package control](../diagrammes/diagramme-de-classes-p2.png)
+![diagramme-de-classes-p2.png](../diagrammes/diagramme-de-classes-p2.png)
 
 Ce diagramme couvre les utilisateurs (4.2) et le package `control` (4.3).
 
@@ -72,7 +72,7 @@ Ce diagramme couvre les utilisateurs (4.2) et le package `control` (4.3).
 | Association | Concrète | Bénéficiaire prioritaire sur les paniers gratuits |
 | Recycleur | Concrète | Bénéficiaire qui collecte les paniers expirés (compost, biogaz) |
 | Client | Concrète | Utilisateur qui consulte, réserve et récupère des paniers ; cumule en plus des points et des économies |
-| Commerçant | Concrète | Utilisateur qui publie et gère ses propres paniers et confirme les retraits des clients |
+| Commercant | Concrète | Utilisateur qui publie et gère ses propres paniers et confirme les retraits des clients |
 
 ### Attributs et méthodes
 
@@ -83,11 +83,11 @@ Ce diagramme couvre les utilisateurs (4.2) et le package `control` (4.3).
 | Client | - points : Integer, - economies : Double | + getRoleLibelle() : String, + getMaxReservations() : Integer, + recevoirImpact(kg : Double, co2 : Double, economie : Double, points : Integer) : void |
 | Association | (aucun) | + getRoleLibelle() : String, + getMaxReservations() : Integer, + estPrioritaire() : Boolean, + peutReserverPayant() : Boolean |
 | Recycleur | (aucun) | + getRoleLibelle() : String, + getMaxReservations() : Integer, + collecteExpires() : Boolean |
-| Commerçant | - nomCommerce : String, - adresse : String | + getRoleLibelle() : String |
+| Commercant | - nomCommerce : String, - adresse : String | + getRoleLibelle() : String |
 
 ### Héritage et interfaces
 
-- Beneficiaire et Commerçant héritent de User
+- Beneficiaire et Commercant héritent de User
 - Client, Association et Recycleur héritent de Beneficiaire
 - Beneficiaire implémente Valorisable
 
@@ -127,7 +127,7 @@ Les méthodes de chaque gestionnaire sont listées une seule fois, dans son inte
 
 | Classe | Attributs | Méthodes |
 |---|---|---|
-| IGestionPaniers | (aucun) | + ajouter(p : Panier) : void, + modifier(p : Panier) : void, + supprimer(id : Integer) : void, + rechercher(id : Integer) : Panier, + lister() : ArrayList<Panier>, + listerReservablesPar(b : Beneficiaire) : ArrayList<Panier>, + listerParCommercant(c : Commerçant) : ArrayList<Panier>, + mettreAJourExpirations() : void |
+| IGestionPaniers | (aucun) | + ajouter(p : Panier) : void, + modifier(p : Panier) : void, + supprimer(id : Integer) : void, + rechercher(id : Integer) : Panier, + lister() : ArrayList<Panier>, + listerReservablesPar(b : Beneficiaire) : ArrayList<Panier>, + listerParCommercant(c : Commercant) : ArrayList<Panier>, + mettreAJourExpirations() : void |
 | IGestionUtilisateurs | (aucun) | + ajouter(u : User) : void, + modifier(u : User) : void, + supprimer(id : Integer) : void, + rechercher(id : Integer) : User, + lister() : ArrayList<User>, + seConnecter(pseudo : String, motDePasse : String) : User, + pseudoExiste(pseudo : String) : Boolean |
 | IGestionReservations | (aucun) | + ajouter(r : Reservation) : void, + modifier(r : Reservation) : void, + supprimer(id : Integer) : void, + rechercher(id : Integer) : Reservation, + lister() : ArrayList<Reservation>, + reserver(b : Beneficiaire, p : Panier) : Reservation, + annulerReservation(r : Reservation) : void, + confirmerRetrait(r : Reservation, code : String) : Boolean, + traiterAbsences() : void, + listerParBeneficiaire(b : Beneficiaire) : ArrayList<Reservation>, + listerParPanier(p : Panier) : ArrayList<Reservation>, + compterActives(b : Beneficiaire) : Integer |
 | GestionPaniers | - paniers : ArrayList<Panier> | celles de IGestionPaniers |
@@ -143,7 +143,7 @@ Les méthodes de chaque gestionnaire sont listées une seule fois, dans son inte
 | GestionReservations – GestionUtilisateurs | 1 | utilise | 1 | association simple |
 | GestionPaniers – ServiceCsv | 1 | utilise | 1 | association simple |
 | GestionUtilisateurs – ServiceCsv | 1 | utilise | 1 | association simple |
-GestionUtilisateurs – User | 1 | gère | 0..* | association simple
+| GestionUtilisateurs – User | 1 | gère | 0..* | association simple |
 | GestionReservations – ServiceCsv | 1 | utilise | 1 | association simple |
 
 Chaque gestionnaire implémente son interface et conserve ses objets (0..*) dans une `ArrayList`, présentée comme attribut. `ServiceCsv` dépend de `Exportable` : `exporterBilan` reçoit une `ArrayList<Exportable>`.
@@ -159,4 +159,4 @@ Chaque gestionnaire implémente son interface et conserve ses objets (0..*) dans
 - Un panier réservé ne peut être ni modifié ni supprimé.
 - Le bilan exporté contient une ligne par réservation récupérée, avec l'en-tête `Date;Commerce;Type;Poids;Prix;Economie;CO2;Points`.
 - Les données sont sauvegardées après chaque modification ; un fichier absent ou illisible ne fait pas planter l'application.
-- Par convention de nommage Java (caractères ASCII), la classe Commerçant est implémentée sous le nom Commercant dans le code source (de même que Beneficiaire et les valeurs des énumérations sont sans accents).
+- Par convention de nommage Java (caractères ASCII), la classe s'appelle `Commercant` (sans cédille) dans les diagrammes comme dans le code source, de même que `Beneficiaire` et les valeurs des énumérations.
