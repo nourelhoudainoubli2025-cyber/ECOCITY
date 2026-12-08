@@ -7,7 +7,7 @@
 1. Le pseudo de chaque utilisateur doit être unique.
 2. Un panier doit contenir au moins un produit, avec une quantité strictement positive.
 3. Un produit dont la date de péremption est dépassée ne peut pas être publié.
-4. Un panier est réservable uniquement s'il est au statut « disponible », avant son heure limite de retrait, et si l'utilisateur concerné y est autorisé (règles 15 et 19).
+4. Un panier est réservable uniquement s'il est au statut « disponible » sauf pour le recycleur, avant son heure limite de retrait, et si l'utilisateur concerné y est autorisé (règles 15 et 19).
 5. Un panier ne peut être réservé que par un seul bénéficiaire.
 6. Un client peut avoir au maximum 3 réservations actives.
 7. Un panier gratuit possède un prix égal à zéro.
