@@ -1,6 +1,6 @@
 # 5. Répartition des tâches entre les membres de l'équipe
 
-Afin d'assurer une organisation claire et une contribution équilibrée, les tâches de conception du projet SauvePanier ont été réparties entre les cinq membres de l'équipe.
+Afin d'assurer une organisation claire et une contribution équilibrée, les tâches de conception du projet NOWASTE ont été réparties entre les cinq membres de l'équipe.
 
 | Membre | Conception (COO) | Développement (POO) |
 |---|---|---|
