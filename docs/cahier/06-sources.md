@@ -1,4 +1,4 @@
-## 7. Sources
+## 6. Sources
 
 1. **Programme des Nations Unies pour l'environnement (PNUE). (2024).** *Food Waste Index Report 2024*. Rapport sur les estimations du gaspillage alimentaire dans le monde.  
    https://wedocs.unep.org/handle/20.500.11822/45230
