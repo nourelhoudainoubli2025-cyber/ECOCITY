@@ -143,6 +143,7 @@ Les méthodes de chaque gestionnaire sont listées une seule fois, dans son inte
 | GestionReservations – GestionUtilisateurs | 1 | utilise | 1 | association simple |
 | GestionPaniers – ServiceCsv | 1 | utilise | 1 | association simple |
 | GestionUtilisateurs – ServiceCsv | 1 | utilise | 1 | association simple |
+GestionUtilisateurs – User | 1 | gère | 0..* | association simple
 | GestionReservations – ServiceCsv | 1 | utilise | 1 | association simple |
 
 Chaque gestionnaire implémente son interface et conserve ses objets (0..*) dans une `ArrayList`, présentée comme attribut. `ServiceCsv` dépend de `Exportable` : `exporterBilan` reçoit une `ArrayList<Exportable>`.
@@ -158,3 +159,4 @@ Chaque gestionnaire implémente son interface et conserve ses objets (0..*) dans
 - Un panier réservé ne peut être ni modifié ni supprimé.
 - Le bilan exporté contient une ligne par réservation récupérée, avec l'en-tête `Date;Commerce;Type;Poids;Prix;Economie;CO2;Points`.
 - Les données sont sauvegardées après chaque modification ; un fichier absent ou illisible ne fait pas planter l'application.
+- Par convention de nommage Java (caractères ASCII), la classe Commerçant est implémentée sous le nom Commercant dans le code source (de même que Beneficiaire et les valeurs des énumérations sont sans accents).
