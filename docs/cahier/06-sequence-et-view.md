@@ -1,11 +1,10 @@
-
 # Diagramme de séquence et package view
 
 ## Diagramme de séquence : Réserver un panier
 
 ![Diagramme de séquence : Réserver un panier](../diagrammes/sequence-reserver.png)
 
-Ce diagramme décrit le scénario de réservation d'un panier par un **Bénéficiaire** (Client, Association ou Recycler) depuis son espace bénéficiaire. La vue transmet la demande à `GestionReservations`, qui vérifie les règles de réservation et coordonne les mises à jour nécessaires.
+Ce diagramme décrit le scénario de réservation d'un panier par un **Bénéficiaire** (Client, Association ou Recycleur) depuis son espace bénéficiaire. La vue transmet la demande à `GestionReservations`, qui vérifie les règles de réservation et coordonne les mises à jour nécessaires.
 
 ### Déroulement
 
@@ -65,7 +64,7 @@ Les dépendances en pointillés du diagramme représentent les utilisations des 
 - `VueConnexionInscription` utilise `IGestionUtilisateurs` pour les opérations de connexion et d'inscription.
 - `VueEspaceBeneficiaire` utilise `IGestionPaniers` pour consulter les paniers et `IGestionReservations` pour réserver ou annuler une réservation. Elle ouvre également `VueTableauBordImpact`.
 - `VueEspaceCommercant` utilise `IGestionPaniers` pour gérer ses paniers et `IGestionReservations` pour consulter les réservations et confirmer les retraits.
-- `VueTableauBordImpact` s'appuie sur les services de contrôle et `ServiceCsv` pour récupérer les indicateurs et exporter le bilan.
+- `VueTableauBordImpact` utilise `IGestionReservations` (pour récupérer les réservations récupérées du bénéficiaire) et `ServiceCsv` (pour exporter le bilan).
 
 Les classes de contrôle sont représentées par leurs interfaces dans le diagramme ; leur fonctionnement détaillé est présenté dans le diagramme du package `control`.
 
