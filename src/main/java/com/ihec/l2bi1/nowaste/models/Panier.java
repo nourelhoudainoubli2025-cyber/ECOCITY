@@ -21,6 +21,12 @@ public abstract class Panier implements Valorisable {
 
     public Panier(Integer id, Commercant commercant, Double prixInitial,
                   LocalDateTime heureLimite, LocalDateTime datePublication) {
+        if (commercant == null) {
+            throw new IllegalArgumentException("Un panier doit obligatoirement etre associe a un commercant.");
+        }
+        if (prixInitial == null || prixInitial < 0.0) {
+            throw new IllegalArgumentException("Le prix initial d'un panier ne peut pas etre negatif.");
+        }
         this.id = id;
         this.commercant = commercant;
         this.prixInitial = prixInitial;

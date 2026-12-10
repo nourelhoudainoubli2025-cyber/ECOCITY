@@ -9,6 +9,9 @@ public class PanierReduit extends Panier {
     public PanierReduit(Integer id, Commercant commercant, Double prixInitial,
                         LocalDateTime heureLimite, LocalDateTime datePublication, Double tauxRemise) {
         super(id, commercant, prixInitial, heureLimite, datePublication);
+        if (tauxRemise == null || tauxRemise < 0.0 || tauxRemise > 1.0) {
+            throw new IllegalArgumentException("Le taux de remise doit etre compris entre 0.0 et 1.0.");
+        }
         this.tauxRemise = tauxRemise;
     }
 
@@ -22,6 +25,14 @@ public class PanierReduit extends Panier {
         return Math.max(0.0, Math.round(prix * 100.0) / 100.0);
     }
 
-    public Double getTauxRemise() { return tauxRemise; }
-    public void setTauxRemise(Double tauxRemise) { this.tauxRemise = tauxRemise; }
+    public Double getTauxRemise() {
+        return tauxRemise;
+    }
+
+    public void setTauxRemise(Double tauxRemise) {
+        if (tauxRemise == null || tauxRemise < 0.0 || tauxRemise > 1.0) {
+            throw new IllegalArgumentException("Le taux de remise doit etre compris entre 0.0 et 1.0.");
+        }
+        this.tauxRemise = tauxRemise;
+    }
 }
