@@ -14,14 +14,14 @@
 8. Un panier réduit applique une remise sur le prix initial.
 9. Un panier flash applique une remise supplémentaire pendant les 2 dernières heures avant l'heure limite de retrait (taux : 20 %).
 10. Les points sont attribués uniquement après validation du retrait par le commerçant : 10 points par panier récupéré, plus 1 point par kilogramme (règle 16).
-11. Un panier non retiré après l'heure limite passe au statut « expiré », sa réservation est annulée et une absence est enregistrée pour l'utilisateur concerné (règle 18).
+11. Un panier non retiré avant sa date limite de retrait (l'heure limite du panier pour un client ou une association, ou 24 h après la réservation pour un recycleur) passe au statut « expiré », sa réservation passe au statut « absente » et une absence est enregistrée pour l'utilisateur concerné (règle 18).
 12. Un commerçant ne peut gérer que ses propres paniers.
 13. Les statuts possibles d'un panier sont : disponible, réservé, récupéré et expiré.
 14. L'heure limite de retrait d'un panier ne peut pas dépasser la plus proche date de péremption de ses produits.
 15. Une association ne peut réserver que des paniers gratuits et peut avoir au maximum 5 réservations actives. Un panier gratuit est exclusif aux associations pendant les 2 heures qui suivent sa publication, puis il s'ouvre à tous jusqu'à son heure limite. Si l'heure limite arrive avant la fin des 2 heures, l'exclusivité s'arrête à l'heure limite.
 16. Les points ne concernent que les clients. Les associations et les recycleurs obtiennent leur impact (kg, CO₂, nombre de paniers) sans points.
 17. À chaque réservation, un code de retrait à 4 chiffres est généré. Le commerçant doit le saisir pour confirmer le retrait ; un code incorrect refuse la validation.
-18. Un utilisateur qui ne retire pas son panier avant l'heure limite reçoit une absence, enregistrée dans son profil. À 3 absences, ses nouvelles réservations sont suspendues.
+18. Un utilisateur qui ne retire pas son panier avant sa date limite de retrait reçoit une absence, enregistrée dans son profil. À 3 absences, ses nouvelles réservations sont suspendues pendant 7 jours.
 19. Un panier expiré ne peut être réservé que par un recycleur, qui le collecte pour le compost ou le biogaz. Son retrait est validé par le commerçant comme pour tout autre panier. Il produit un impact en kg et en CO₂, sans points.
  
 ### Tableau des besoins fonctionnels
