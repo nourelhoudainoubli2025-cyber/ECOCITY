@@ -37,7 +37,7 @@
 | BF7 | Commerçant | Confirmer le retrait d'un panier en saisissant le code à 4 chiffres | Update |
 | BF8 | Client | Consulter les paniers disponibles | Read |
 | BF9 | Client | Réserver un panier | Create |
-| BF10 | Client, Association | Annuler une réservation | Delete |
+| BF10 | Client, Association , Recycleur | Annuler une réservation | Delete |
 | BF11 | Client | Consulter son impact (kg sauvés, CO₂ évité, économies, points) et son nombre d'absences | Read |
 | BF12 | Client, Association, Recycleur | Exporter son bilan d'impact en .csv ou .txt | Read / Export |
 | BF13 | Association | Consulter les paniers gratuits qui lui sont réservables | Read |
