@@ -17,13 +17,17 @@ public class Produit {
     }
 
     public Boolean estPerime() {
-        // TODO (Malek)
-        return false;
+        if (datePeremption == null) {
+            return false;
+        }
+        return datePeremption.isBefore(LocalDate.now());
     }
 
     public Double calculerPoidsTotal() {
-        // TODO (Malek)
-        return 0.0;
+        if (quantite == null || poidsKg == null) {
+            return 0.0;
+        }
+        return quantite * poidsKg;
     }
 
     public String getNom() { return nom; }

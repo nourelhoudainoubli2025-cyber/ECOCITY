@@ -34,39 +34,39 @@ public class Reservation implements Exportable, Valorisable {
     }
 
     public Boolean confirmerRetrait(String code) {
-        // TODO (Malek)
+        // TODO (Nour)
         return false;
     }
 
     public void annuler() {
-        // TODO (Malek)
+        // TODO (Nour)
     }
 
     public Integer calculerPointsGagnes() {
-        // TODO (Malek)
+        // TODO (Nour)
         return 0;
     }
 
     public Double calculerEconomie() {
-        // TODO (Malek)
+        // TODO (Nour)
         return 0.0;
     }
 
     @Override
     public Double calculerKgSauves() {
-        // TODO (Malek)
+        // TODO (Nour)
         return 0.0;
     }
 
     @Override
     public Double calculerCO2Evite() {
-        // TODO (Malek)
+        // TODO (Nour)
         return 0.0;
     }
 
     @Override
     public String toCsv() {
-        // TODO (Malek)
+        // TODO (Nour)
         return null;
     }
 

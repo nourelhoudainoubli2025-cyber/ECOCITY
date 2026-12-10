@@ -13,18 +13,33 @@ public class PanierGratuit extends Panier {
 
     @Override
     public Double calculerPrix() {
-        // TODO (Malek)
         return 0.0;
     }
 
     public Boolean estEnPeriodeExclusive() {
-        // TODO (Malek)
-        return false;
+        if (this.datePublication == null || this.heureLimite == null) {
+            return false;
+        }
+        LocalDateTime finExclusivite = this.datePublication.plusHours(DUREE_EXCLUSIVITE_H);
+        LocalDateTime borne = finExclusivite.isBefore(this.heureLimite) ? finExclusivite : this.heureLimite;
+        return LocalDateTime.now().isBefore(borne);
     }
 
     @Override
     public Boolean estReservablePar(Beneficiaire b) {
-        // TODO (Malek)
-        return false;
+        if (b == null) {
+            return false;
+        }
+        if (STATUT_EXPIRE.equals(this.statut)) {
+            return b.collecteExpires();
+        }
+        if (!STATUT_DISPONIBLE.equals(this.statut)
+                || (this.heureLimite != null && LocalDateTime.now().isAfter(this.heureLimite))) {
+            return false;
+        }
+        if (estEnPeriodeExclusive()) {
+            return b.estPrioritaire();
+        }
+        return b.estPrioritaire() || b.participeAuCircuitPublic();
     }
 }

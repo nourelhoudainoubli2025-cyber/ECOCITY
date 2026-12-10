@@ -14,8 +14,12 @@ public class PanierReduit extends Panier {
 
     @Override
     public Double calculerPrix() {
-        // TODO (Malek)
-        return 0.0;
+        if (this.prixInitial == null) {
+            return 0.0;
+        }
+        double remise = (this.tauxRemise != null) ? Math.max(0.0, Math.min(1.0, this.tauxRemise)) : 0.0;
+        double prix = this.prixInitial * (1.0 - remise);
+        return Math.max(0.0, Math.round(prix * 100.0) / 100.0);
     }
 
     public Double getTauxRemise() { return tauxRemise; }

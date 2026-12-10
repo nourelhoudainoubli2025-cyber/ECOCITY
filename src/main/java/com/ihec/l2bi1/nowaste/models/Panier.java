@@ -3,7 +3,7 @@ package com.ihec.l2bi1.nowaste.models;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
-public abstract class Panier implements Exportable, Valorisable {
+public abstract class Panier implements Valorisable {
 
     public static final String STATUT_DISPONIBLE = "DISPONIBLE";
     public static final String STATUT_RESERVE = "RESERVE";
@@ -32,40 +32,75 @@ public abstract class Panier implements Exportable, Valorisable {
     }
 
     public void ajouterProduit(Produit p) {
-        // TODO (Malek)
+        if (p == null) {
+            throw new IllegalArgumentException("Le produit ne peut pas etre null.");
+        }
+        if (p.getQuantite() == null || p.getQuantite() <= 0) {
+            throw new IllegalArgumentException("La quantite du produit doit etre strictement positive.");
+        }
+        if (p.getPoidsKg() == null || p.getPoidsKg() <= 0) {
+            throw new IllegalArgumentException("Le poids unitaire du produit doit etre strictement positif.");
+        }
+        if (p.estPerime()) {
+            throw new IllegalArgumentException("Un produit perime ne peut pas etre ajoute au panier.");
+        }
+        if (this.heureLimite != null && p.getDatePeremption() != null
+                && this.heureLimite.toLocalDate().isAfter(p.getDatePeremption())) {
+            throw new IllegalArgumentException("L'heure limite depasse la date de peremption du produit.");
+        }
+        this.produits.add(p);
+        recalculerPoidsTotal();
     }
 
     public void retirerProduit(Produit p) {
-        // TODO (Malek)
+        if (p != null && this.produits.remove(p)) {
+            recalculerPoidsTotal();
+        }
+    }
+
+    protected void recalculerPoidsTotal() {
+        double somme = 0.0;
+        for (Produit prod : this.produits) {
+            somme += prod.calculerPoidsTotal();
+        }
+        this.poidsTotal = Math.round(somme * 1000.0) / 1000.0;
     }
 
     public abstract Double calculerPrix();
 
     public Boolean estReservablePar(Beneficiaire b) {
-        // TODO (Malek)
-        return false;
+        if (b == null) {
+            return false;
+        }
+        if (STATUT_EXPIRE.equals(this.statut)) {
+            return b.collecteExpires();
+        }
+        if (!STATUT_DISPONIBLE.equals(this.statut)
+                || (this.heureLimite != null && LocalDateTime.now().isAfter(this.heureLimite))) {
+            return false;
+        }
+        return b.participeAuCircuitPublic();
     }
 
     public void verifierExpiration() {
-        // TODO (Malek)
+        if (STATUT_DISPONIBLE.equals(this.statut)
+                && this.heureLimite != null
+                && LocalDateTime.now().isAfter(this.heureLimite)) {
+            this.statut = STATUT_EXPIRE;
+        }
     }
 
     @Override
     public Double calculerKgSauves() {
-        // TODO (Malek)
-        return 0.0;
+        if (this.produits != null && !this.produits.isEmpty()) {
+            recalculerPoidsTotal();
+        }
+        return this.poidsTotal != null ? this.poidsTotal : 0.0;
     }
 
     @Override
     public Double calculerCO2Evite() {
-        // TODO (Malek)
-        return 0.0;
-    }
-
-    @Override
-    public String toCsv() {
-        // TODO (Malek)
-        return null;
+        return calculerKgSauves() * Valorisable.FACTEUR_CO2_PAR_KG;
     }
 
     public Integer getId() { return id; }
@@ -78,10 +113,13 @@ public abstract class Panier implements Exportable, Valorisable {
     public void setDatePublication(LocalDateTime datePublication) { this.datePublication = datePublication; }
     public String getStatut() { return statut; }
     public void setStatut(String statut) { this.statut = statut; }
-    public Double getPoidsTotal() { return poidsTotal; }
+    public Double getPoidsTotal() { return calculerKgSauves(); }
     public void setPoidsTotal(Double poidsTotal) { this.poidsTotal = poidsTotal; }
     public Commercant getCommercant() { return commercant; }
     public void setCommercant(Commercant commercant) { this.commercant = commercant; }
     public ArrayList<Produit> getProduits() { return produits; }
-    public void setProduits(ArrayList<Produit> produits) { this.produits = produits; }
+    public void setProduits(ArrayList<Produit> produits) {
+        this.produits = (produits != null) ? produits : new ArrayList<>();
+        recalculerPoidsTotal();
+    }
 }

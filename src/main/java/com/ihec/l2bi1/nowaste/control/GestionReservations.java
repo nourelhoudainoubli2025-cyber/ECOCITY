@@ -25,40 +25,40 @@ public class GestionReservations implements IGestionReservations {
 
     @Override
     public void ajouter(Reservation r) {
-        // TODO (Malek)
+        // TODO (Nour)
     }
 
     @Override
     public void modifier(Reservation r) {
-        // TODO (Malek)
+        // TODO (Nour)
     }
 
     @Override
     public void supprimer(Integer id) {
-        // TODO (Malek)
+        // TODO (Nour)
     }
 
     @Override
     public Reservation rechercher(Integer id) {
-        // TODO (Malek)
+        // TODO (Nour)
         return null;
     }
 
     @Override
     public ArrayList<Reservation> lister() {
-        // TODO (Malek)
+        // TODO (Nour)
         return new ArrayList<>();
     }
 
     @Override
     public Reservation reserver(Beneficiaire b, Panier p) throws ReservationRefuseeException {
-        // TODO (Malek)
+        // TODO (Nour)
         return null;
     }
 
     @Override
     public void annulerReservation(Reservation r) {
-        // TODO (Malek)
+        // TODO (Nour)
     }
 
     @Override
@@ -69,24 +69,24 @@ public class GestionReservations implements IGestionReservations {
 
     @Override
     public void traiterAbsences() {
-        // TODO (Malek)
+        // TODO (Nour)
     }
 
     @Override
     public ArrayList<Reservation> listerParBeneficiaire(Beneficiaire b) {
-        // TODO (Malek)
+        // TODO (Nour)
         return new ArrayList<>();
     }
 
     @Override
     public ArrayList<Reservation> listerParPanier(Panier p) {
-        // TODO (Malek)
+        // TODO (Nour)
         return new ArrayList<>();
     }
 
     @Override
     public Integer compterActives(Beneficiaire b) {
-        // TODO (Malek)
+        // TODO (Nour)
         return 0;
     }
 

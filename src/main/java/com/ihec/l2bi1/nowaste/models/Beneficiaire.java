@@ -38,7 +38,7 @@ public abstract class Beneficiaire extends User implements Valorisable {
 
     public Boolean estPrioritaire() { return false; }
 
-    public Boolean peutReserverPayant() { return false; }
+    public Boolean participeAuCircuitPublic() { return false; }
 
     public Boolean collecteExpires() { return false; }
 

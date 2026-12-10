@@ -18,14 +18,27 @@ public class PanierFlash extends PanierReduit {
     }
 
     public Boolean estEnPeriodeFlash() {
-        // TODO (Malek)
-        return false;
+        if (this.heureLimite == null || this.fenetreHeures == null) {
+            return false;
+        }
+        LocalDateTime maintenant = LocalDateTime.now();
+        LocalDateTime debutFlash = this.heureLimite.minusHours(this.fenetreHeures);
+        return !maintenant.isBefore(debutFlash) && !maintenant.isAfter(this.heureLimite);
     }
 
     @Override
     public Double calculerPrix() {
-        // TODO (Malek)
-        return 0.0;
+        if (!estEnPeriodeFlash()) {
+            return super.calculerPrix();
+        }
+        if (this.prixInitial == null) {
+            return 0.0;
+        }
+        double remiseBase = (this.tauxRemise != null) ? Math.max(0.0, this.tauxRemise) : 0.0;
+        double remiseSupp = (this.tauxRemiseSupp != null) ? Math.max(0.0, this.tauxRemiseSupp) : 0.0;
+        double remiseTotale = Math.min(1.0, remiseBase + remiseSupp);
+        double prix = this.prixInitial * (1.0 - remiseTotale);
+        return Math.max(0.0, Math.round(prix * 100.0) / 100.0);
     }
 
     public Double getTauxRemiseSupp() { return tauxRemiseSupp; }
