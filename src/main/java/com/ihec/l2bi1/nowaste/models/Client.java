@@ -19,8 +19,9 @@ public class Client extends Beneficiaire {
     @Override
     public Integer getMaxReservations() { return MAX_RESERVATIONS; }
 
+
     @Override
-    public Boolean peutReserverPayant() { return true; }
+    public Boolean participeAuCircuitPublic() { return true; }
 
     @Override
     public void recevoirImpact(Double kg, Double co2, Double economie, Integer points) {

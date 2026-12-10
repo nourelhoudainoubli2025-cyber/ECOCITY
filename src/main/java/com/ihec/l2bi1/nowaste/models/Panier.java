@@ -3,7 +3,7 @@ package com.ihec.l2bi1.nowaste.models;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
-public abstract class Panier implements Exportable, Valorisable {
+public abstract class Panier implements Valorisable {
 
     public static final String STATUT_DISPONIBLE = "DISPONIBLE";
     public static final String STATUT_RESERVE = "RESERVE";
@@ -62,11 +62,7 @@ public abstract class Panier implements Exportable, Valorisable {
         return 0.0;
     }
 
-    @Override
-    public String toCsv() {
-        // TODO (Malek)
-        return null;
-    }
+
 
     public Integer getId() { return id; }
     public void setId(Integer id) { this.id = id; }
