@@ -19,6 +19,7 @@ public class Client extends Beneficiaire {
     @Override
     public Integer getMaxReservations() { return MAX_RESERVATIONS; }
 
+
     @Override
     public Boolean participeAuCircuitPublic() { return true; }
 
