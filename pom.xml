@@ -5,26 +5,27 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.ihec.l2bi1</groupId>
-    <artifactId>sauvepanier</artifactId>
+    <artifactId>nowaste</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>ECOCITY-SauvePanier</name>
+    <name>ECOCITY-NOWASTE</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>5.12.1</junit.version>
-        <maven.compiler.release>21</maven.compiler.release>
+        <javafx.version>25.0.1</javafx.version>
+        <maven.compiler.release>25</maven.compiler.release>
     </properties>
 
     <dependencies>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
-            <version>21.0.6</version>
+            <version>${javafx.version}</version>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
-            <version>21.0.6</version>
+            <version>${javafx.version}</version>
         </dependency>
 
         <dependency>
@@ -48,8 +49,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
                 <configuration>
-                    <source>8</source>
-                    <target>8</target>
+                    <release>${maven.compiler.release}</release>
                 </configuration>
             </plugin>
             <plugin>
@@ -58,11 +58,10 @@
                 <version>0.0.8</version>
                 <executions>
                     <execution>
-                        <!-- Default configuration for running with: mvn clean javafx:run -->
+                        <!-- Lancement : mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>com.ihec.l2bi1.sauvepanier/com.ihec.l2bi1.sauvepanier.HelloApplication
-                            </mainClass>
+                            <mainClass>com.ihec.l2bi1.nowaste/com.ihec.l2bi1.nowaste.MainApp</mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>

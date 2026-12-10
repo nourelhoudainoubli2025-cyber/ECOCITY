@@ -1,8 +1,10 @@
-module com.ihec.l2bi1.sauvepanier {
+module com.ihec.l2bi1.nowaste {
     requires javafx.controls;
     requires javafx.fxml;
 
-
-    opens com.ihec.l2bi1.sauvepanier to javafx.fxml;
-    exports com.ihec.l2bi1.sauvepanier;
+    exports com.ihec.l2bi1.nowaste;
+    exports com.ihec.l2bi1.nowaste.exceptions;
+    exports com.ihec.l2bi1.nowaste.models;
+    exports com.ihec.l2bi1.nowaste.control;
+    exports com.ihec.l2bi1.nowaste.view;
 }
