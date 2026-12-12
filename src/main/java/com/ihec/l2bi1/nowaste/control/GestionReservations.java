@@ -111,27 +111,102 @@ public class GestionReservations implements IGestionReservations {
         // TODO (Nour)
         return new ArrayList<>(this.reservations);
     }
-
+    //Reservation
     @Override
     public Reservation reserver(Beneficiaire b, Panier p) throws ReservationRefuseeException {
         // TODO (Nour)
-        return null;
-    }
+        if (b == null || p == null) {
+            throw new ReservationRefuseeException("Beneficiaire ou panier invalide.");
+        }
+        p.verifierExpiration();
 
+        if (b.estSuspendu()) {
+            throw new ReservationRefuseeException(
+                    "Votre compte est suspendu jusqu'au " + b.getDateFinSuspension().toLocalDate() + ".");
+        }
+        if (!p.estReservablePar(b)) {
+            throw new ReservationRefuseeException(
+                    "Ce panier n'est pas reservable par votre profil (statut, heure limite ou priorite).");
+        }
+        if (compterActives(b) >= b.getMaxReservations()) {
+            throw new ReservationRefuseeException(
+                    "Limite de reservations actives atteinte (" + b.getMaxReservations() + ").");
+        }
+
+        LocalDateTime maintenant = LocalDateTime.now();
+        boolean collecte = b.collecteExpires();
+        LocalDateTime dateLimite = collecte ? maintenant.plusHours(DELAI_RECYCLEUR_H) : p.getHeureLimite();
+        Double prixPaye = collecte ? 0.0 : p.calculerPrix();
+
+        Reservation r = new Reservation(genererProchainId(), b, p, maintenant, dateLimite,
+                genererCodeRetrait(), prixPaye);
+        p.setStatut(Panier.STATUT_RESERVE);
+        this.reservations.add(r);
+        sauvegarderTout();
+        return r;    }
+    //annulation
     @Override
     public void annulerReservation(Reservation r) {
         // TODO (Nour)
+        if (r == null || !Reservation.STATUT_ACTIVE.equals(r.getStatut())) {
+            return;
+        }
+        r.annuler();
+        Panier p = r.getPanier();
+        if (p != null) {
+            boolean avantHeureLimite = p.getHeureLimite() == null
+                    || LocalDateTime.now().isBefore(p.getHeureLimite());
+            p.setStatut(avantHeureLimite ? Panier.STATUT_DISPONIBLE : Panier.STATUT_EXPIRE);
+        }
+        sauvegarderTout();
     }
 
     @Override
     public Boolean confirmerRetrait(Reservation r, String code, Commercant c) {
-        // TODO (Malek)
-        return false;
-    }
+        // TODO (nour)
+        if (r == null || c == null || r.getPanier() == null) {
+            return false;
+        }
+        traiterAbsences(); // une reservation en retard ne peut plus etre retiree
+        Panier p = r.getPanier();
+        if (p.getCommercant() == null || !c.getId().equals(p.getCommercant().getId())) {
+            return false; // un commercant ne gere que ses propres paniers
+        }
+        if (!r.confirmerRetrait(code)) {
+            return false; // code incorrect ou reservation non active
+        }
+        p.setStatut(Panier.STATUT_RECUPERE);
+        r.getBeneficiaire().recevoirImpact(r.calculerKgSauves(), r.calculerCO2Evite(),
+                r.calculerEconomie(), r.calculerPointsGagnes());
+        if (this.gestionPaniers != null) {
+            this.gestionPaniers.mettreAJourExpirations();
+        }
+        traiterAbsences();
+        sauvegarderTout();
+        return true;    }
 
     @Override
     public void traiterAbsences() {
         // TODO (Nour)
+        LocalDateTime maintenant = LocalDateTime.now();
+        boolean modifie = false;
+        for (Reservation r : this.reservations) {
+            if (Reservation.STATUT_ACTIVE.equals(r.getStatut())
+                    && r.getDateLimiteRetrait() != null
+                    && maintenant.isAfter(r.getDateLimiteRetrait())) {
+                r.setStatut(Reservation.STATUT_ABSENTE);
+                if (r.getBeneficiaire() != null) {
+                    r.getBeneficiaire().ajouterAbsence();
+                }
+                if (r.getPanier() != null) {
+                    r.getPanier().setStatut(Panier.STATUT_EXPIRE);
+                }
+                modifie = true;
+            }
+        }
+        if (modifie) {
+            sauvegarderTout();
+        }
     }
 
     @Override
@@ -177,36 +252,3 @@ public class GestionReservations implements IGestionReservations {
     public ArrayList<Reservation> getReservations() { return reservations; }
     public void setReservations(ArrayList<Reservation> reservations) { this.reservations = reservations; }
 }
-    //Reservation
-    /*@Override
-    public Reservation reserver(Beneficiaire b, Panier p) throws ReservationRefuseeException {
-        if (b == null || p == null) {
-            throw new ReservationRefuseeException("Beneficiaire ou panier invalide.");
-        }
-        p.verifierExpiration();
-
-        if (b.estSuspendu()) {
-            throw new ReservationRefuseeException(
-                    "Votre compte est suspendu jusqu'au " + b.getDateFinSuspension().toLocalDate() + ".");
-        }
-        if (!p.estReservablePar(b)) {
-            throw new ReservationRefuseeException(
-                    "Ce panier n'est pas reservable par votre profil (statut, heure limite ou priorite).");
-        }
-        if (compterActives(b) >= b.getMaxReservations()) {
-            throw new ReservationRefuseeException(
-                    "Limite de reservations actives atteinte (" + b.getMaxReservations() + ").");
-        }
-
-        LocalDateTime maintenant = LocalDateTime.now();
-        boolean collecte = b.collecteExpires();
-        LocalDateTime dateLimite = collecte ? maintenant.plusHours(DELAI_RECYCLEUR_H) : p.getHeureLimite();
-        Double prixPaye = collecte ? 0.0 : p.calculerPrix();
-
-        Reservation r = new Reservation(genererProchainId(), b, p, maintenant, dateLimite,
-                genererCodeRetrait(), prixPaye);
-        p.setStatut(Panier.STATUT_RESERVE);
-        this.reservations.add(r);
-        sauvegarderTout();
-        return r;
-    }*/
