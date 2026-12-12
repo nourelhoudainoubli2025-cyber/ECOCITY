@@ -37,7 +37,7 @@ public class TestUtilisateurs {
     }
 
     public static void main(String[] args) {
-        GestionUtilisateurs gestion = new GestionUtilisateurs(new ServiceCsv("data"));
+        GestionUtilisateurs gestion = new GestionUtilisateurs(new ServiceCsv("data_test"));
 
         Client hadil = new Client(null, "Hadil", "abcd");
         Association croissant = new Association(null, "croissant_vert", "1234");
