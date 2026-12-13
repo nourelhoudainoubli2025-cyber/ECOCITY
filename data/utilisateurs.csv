@@ -1,0 +1,8 @@
+type;id;pseudo;motDePasse;nomCommerce;adresse;points;economies;absences;kgSauves;co2Evite;nbPaniers;dateFinSuspension
+CLIENT;1;Neji;NM;;;0;0,0;0;0,0;0,0;0;
+ASSOCIATION;2;Toru;wonder;;;;;0;0,0;0,0;0;
+RECYCLEUR;3;johnny;gyro;;;;;0;0,0;0,0;0;
+COMMERCANT;4;testin3;testin3;generic market;12th street;;;;;;;
+COMMERCANT;5;mahfella;fella;test;7 testing street;;;;;;;
+CLIENT;6;JoJo;jojo69;;;0;0,0;0;0,0;0,0;0;
+COMMERCANT;7;Mo;Pass;Food Market;123 street, tunis;;;;;;;
