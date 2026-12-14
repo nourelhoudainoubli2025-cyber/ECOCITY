@@ -55,7 +55,7 @@ public class ServiceCsv {
         this.dossierDonnees = dossierDonnees;
     }
 
-    // ------------------------------------------------------------------ Utilisateurs
+    //Utilisateurs
 
     public ArrayList<User> chargerUtilisateurs() {
         ArrayList<User> users = new ArrayList<>();
@@ -146,7 +146,7 @@ public class ServiceCsv {
         ecrireFichier(fichier("utilisateurs.csv"), lignes);
     }
 
-    // ------------------------------------------------------------------ Paniers
+    //paniers
 
     public ArrayList<Panier> chargerPaniers(ArrayList<User> users) {
         ArrayList<Panier> paniers = new ArrayList<>();
@@ -231,7 +231,7 @@ public class ServiceCsv {
         ecrireFichier(fichier("paniers.csv"), lignes);
     }
 
-    // ------------------------------------------------------------------ Reservations
+    //Reservations
 
     public ArrayList<Reservation> chargerReservations(ArrayList<User> users, ArrayList<Panier> paniers) {
         ArrayList<Reservation> reservations = new ArrayList<>();
@@ -299,7 +299,7 @@ public class ServiceCsv {
         ecrireFichier(fichier("reservations.csv"), lignes);
     }
 
-    // ------------------------------------------------------------------ Export du bilan
+    // Export du bilan
 
     public void exporterBilan(ArrayList<Exportable> lignes, String chemin) {
         if (chemin == null || chemin.trim().isEmpty()) {
@@ -319,13 +319,13 @@ public class ServiceCsv {
         }
     }
 
-    // ------------------------------------------------------------------ Lecture / ecriture de fichiers
+    //Lecture / ecriture de fichiers
 
     private String fichier(String nom) {
         return new File(this.dossierDonnees, nom).getPath();
     }
 
-    /** Retourne les lignes de donnees (sans l'en-tete). Fichier absent ou illisible : liste vide. */
+    /** Retourne les lignes de donnees (sans l'entete). Fichier absent ou illisible : liste vide. */
     private ArrayList<String> lireFichier(String chemin) {
         ArrayList<String> lignes = new ArrayList<>();
         File f = new File(chemin);
@@ -370,7 +370,7 @@ public class ServiceCsv {
         System.err.println("[" + fichier + "] ligne ignoree (" + e.getMessage() + ") : " + ligne);
     }
 
-    // ------------------------------------------------------------------ Recherche d'objets par identifiant
+    //Recherche d'objets par identifiant
 
     private User chercherUser(ArrayList<User> users, int id) {
         if (users == null) {
@@ -396,7 +396,7 @@ public class ServiceCsv {
         return null;
     }
 
-    // ------------------------------------------------------------------ Produits : nom:quantite:poids:peremption separes par #
+    // produits : nom:quantite:poids:peremption separes par #
 
     private ArrayList<Produit> chargerProduits(String texte) {
         ArrayList<Produit> produits = new ArrayList<>();
@@ -422,7 +422,7 @@ public class ServiceCsv {
         return produits;
     }
 
-    // ------------------------------------------------------------------ Conversions texte <-> valeurs
+    //Conversions texte <-> valeurs
 
     private String colonne(String[] colonnes, int index) {
         return index < colonnes.length ? colonnes[index] : "";
