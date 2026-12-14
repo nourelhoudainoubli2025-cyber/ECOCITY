@@ -396,7 +396,7 @@ public class ServiceCsv {
         return null;
     }
 
-    // ------------------------------------------------------------------ Produits : nom:quantite:poids:peremption separes par #
+    // produits : nom:quantite:poids:peremption separes par #
 
     private ArrayList<Produit> chargerProduits(String texte) {
         ArrayList<Produit> produits = new ArrayList<>();
