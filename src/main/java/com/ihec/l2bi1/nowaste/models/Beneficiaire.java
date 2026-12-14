@@ -26,11 +26,24 @@ public abstract class Beneficiaire extends User implements Valorisable {
     }
 
     public void ajouterAbsence() {
-        // TODO (Neji)
+        // TODO (nourelhouda)
+        this.absences = (this.absences == null ? 0 : this.absences) + 1;
+        if (this.absences >= MAX_ABSENCES && this.dateFinSuspension == null) {
+            this.dateFinSuspension = LocalDateTime.now().plusDays(DUREE_SUSPENSION_JOURS);
+        }
     }
 
     public Boolean estSuspendu() {
-        // TODO (Neji)
+        // TODO (Nourelhouda)
+        if (this.dateFinSuspension == null) {
+            return false;
+        }
+        if (LocalDateTime.now().isBefore(this.dateFinSuspension)) {
+            return true;
+        }
+        // La suspension est terminee : on repart de zero
+        this.dateFinSuspension = null;
+        this.absences = 0;
         return false;
     }
 
@@ -43,7 +56,10 @@ public abstract class Beneficiaire extends User implements Valorisable {
     public Boolean collecteExpires() { return false; }
 
     public void recevoirImpact(Double kg, Double co2, Double economie, Integer points) {
-        // TODO (Neji)
+        // TODO (Nourelhouda)
+        this.kgSauves = (this.kgSauves == null ? 0.0 : this.kgSauves) + (kg == null ? 0.0 : kg);
+        this.co2Evite = (this.co2Evite == null ? 0.0 : this.co2Evite) + (co2 == null ? 0.0 : co2);
+        this.nbPaniers = (this.nbPaniers == null ? 0 : this.nbPaniers) + 1;
     }
 
     @Override

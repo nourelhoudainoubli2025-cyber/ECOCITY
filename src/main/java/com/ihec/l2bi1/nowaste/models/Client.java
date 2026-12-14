@@ -25,7 +25,10 @@ public class Client extends Beneficiaire {
 
     @Override
     public void recevoirImpact(Double kg, Double co2, Double economie, Integer points) {
-        // TODO (Neji)
+        // TODO (Nourelhouda)
+        super.recevoirImpact(kg, co2, economie, points);
+        this.points = (this.points == null ? 0 : this.points) + (points == null ? 0 : points);
+        this.economies = (this.economies == null ? 0.0 : this.economies) + (economie == null ? 0.0 : economie);
     }
     @Override
     public String getResumeImpact() {
