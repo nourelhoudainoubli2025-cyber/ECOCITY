@@ -27,6 +27,9 @@ public class PanierFlash extends PanierReduit {
     }
 
     @Override
+    public String getTypeCsv() { return "FLASH"; }
+
+    @Override
     public Double calculerPrix() {
         if (!estEnPeriodeFlash()) {
             return super.calculerPrix();

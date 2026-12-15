@@ -76,29 +76,39 @@ public class ServiceCsv {
                         Client client = new Client(id, pseudo, motDePasse);
                         client.setPoints(parseInt(colonne(c, 6), 0));
                         client.setEconomies(parseDouble(colonne(c, 7), 0.0));
+                        remplirBeneficiaire(client, c);
                         user = client;
                     }
                     case "COMMERCANT" -> user = new Commercant(id, pseudo, motDePasse,
                             colonne(c, 4).trim(), colonne(c, 5).trim());
-                    case "ASSOCIATION" -> user = new Association(id, pseudo, motDePasse);
-                    case "RECYCLEUR" -> user = new Recycleur(id, pseudo, motDePasse);
+                    case "ASSOCIATION" -> {
+                        Association association = new Association(id, pseudo, motDePasse);
+                        remplirBeneficiaire(association, c);
+                        user = association;
+                    }
+                    case "RECYCLEUR" -> {
+                        Recycleur recycleur = new Recycleur(id, pseudo, motDePasse);
+                        remplirBeneficiaire(recycleur, c);
+                        user = recycleur;
+                    }
                     default -> throw new IllegalArgumentException("Role inconnu : " + type);
                 }
 
-                // Impact et suspension : communs a tous les beneficiaires
-                if (user instanceof Beneficiaire beneficiaire) {
-                    beneficiaire.setAbsences(parseInt(colonne(c, 8), 0));
-                    beneficiaire.setKgSauves(parseDouble(colonne(c, 9), 0.0));
-                    beneficiaire.setCo2Evite(parseDouble(colonne(c, 10), 0.0));
-                    beneficiaire.setNbPaniers(parseInt(colonne(c, 11), 0));
-                    beneficiaire.setDateFinSuspension(parseDateTime(colonne(c, 12)));
-                }
                 users.add(user);
             } catch (Exception e) {
                 signaler("utilisateurs.csv", ligne, e);
             }
         }
         return users;
+    }
+
+    /** Impact et suspension : colonnes communes a tous les beneficiaires. */
+    private void remplirBeneficiaire(Beneficiaire b, String[] c) {
+        b.setAbsences(parseInt(colonne(c, 8), 0));
+        b.setKgSauves(parseDouble(colonne(c, 9), 0.0));
+        b.setCo2Evite(parseDouble(colonne(c, 10), 0.0));
+        b.setNbPaniers(parseInt(colonne(c, 11), 0));
+        b.setDateFinSuspension(parseDateTime(colonne(c, 12)));
     }
 
     public void sauvegarderUtilisateurs(ArrayList<User> users) {
@@ -110,37 +120,16 @@ public class ServiceCsv {
                 if (u == null) {
                     continue;
                 }
-                String nomCommerce = "";
-                String adresse = "";
-                String points = "";
-                String economies = "";
-                String absences = "";
-                String kgSauves = "";
-                String co2Evite = "";
-                String nbPaniers = "";
-                String dateFinSuspension = "";
-
-                if (u instanceof Commercant commercant) {
-                    nomCommerce = nettoyer(commercant.getNomCommerce());
-                    adresse = nettoyer(commercant.getAdresse());
-                }
-                if (u instanceof Client client) {
-                    points = String.valueOf(client.getPoints() != null ? client.getPoints() : 0);
-                    economies = nombre(client.getEconomies());
-                }
-                if (u instanceof Beneficiaire b) {
-                    absences = String.valueOf(b.getAbsences() != null ? b.getAbsences() : 0);
-                    kgSauves = nombre(b.getKgSauves());
-                    co2Evite = nombre(b.getCo2Evite());
-                    nbPaniers = String.valueOf(b.getNbPaniers() != null ? b.getNbPaniers() : 0);
-                    dateFinSuspension = dateTexte(b.getDateFinSuspension());
+                // Les colonnes propres a chaque role viennent de la methode polymorphe getChampsCsv()
+                String[] champs = u.getChampsCsv();
+                for (int k = 0; k < champs.length; k++) {
+                    champs[k] = nettoyer(champs[k]);
                 }
 
                 // Le role vient de la methode polymorphe getRoleLibelle() (Client, Association, Recycleur, Commercant)
                 lignes.add(u.getRoleLibelle().toUpperCase(Locale.ROOT) + ";" + u.getId() + ";"
                         + nettoyer(u.getPseudo()) + ";" + nettoyer(u.getMotDePasse()) + ";"
-                        + nomCommerce + ";" + adresse + ";" + points + ";" + economies + ";"
-                        + absences + ";" + kgSauves + ";" + co2Evite + ";" + nbPaniers + ";" + dateFinSuspension);
+                        + String.join(";", champs));
             }
         }
         ecrireFichier(fichier("utilisateurs.csv"), lignes);
@@ -166,7 +155,9 @@ public class ServiceCsv {
                 LocalDateTime datePublication = parseDateTime(colonne(c, 6));
                 double tauxRemise = parseDouble(colonne(c, 7), 0.0);
 
-                if (!(chercherUser(users, idCommercant) instanceof Commercant commercant)) {
+                User trouve = chercherUser(users, idCommercant);
+                Commercant commercant = trouve == null ? null : trouve.enTantQueCommercant();
+                if (commercant == null) {
                     throw new IllegalArgumentException("commercant " + idCommercant + " introuvable");
                 }
 
@@ -198,13 +189,9 @@ public class ServiceCsv {
                 if (p == null || p.getCommercant() == null) {
                     continue;
                 }
-                // PanierFlash herite de PanierReduit : on le teste en premier
-                String type = p instanceof PanierGratuit ? "GRATUIT"
-                        : p instanceof PanierFlash ? "FLASH"
-                        : p instanceof PanierReduit ? "REDUIT"
-                        : "PANIER";
-                double tauxRemise = p instanceof PanierReduit r && r.getTauxRemise() != null
-                        ? r.getTauxRemise() : 0.0;
+                // Type et taux de remise viennent de methodes redefinies dans chaque sous-classe
+                String type = p.getTypeCsv();
+                double tauxRemise = p.getTauxRemiseCsv();
 
                 StringBuilder produits = new StringBuilder();
                 if (p.getProduits() != null) {
@@ -264,7 +251,9 @@ public class ServiceCsv {
                 }
 
                 Panier panier = chercherPanier(paniers, idPanier);
-                if (!(chercherUser(users, idUser) instanceof Beneficiaire beneficiaire) || panier == null) {
+                User utilisateur = chercherUser(users, idUser);
+                Beneficiaire beneficiaire = utilisateur == null ? null : utilisateur.enTantQueBeneficiaire();
+                if (beneficiaire == null || panier == null) {
                     throw new IllegalArgumentException("utilisateur ou panier introuvable");
                 }
                 Reservation reservation = new Reservation(id, beneficiaire, panier,

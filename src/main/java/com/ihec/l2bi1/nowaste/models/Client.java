@@ -17,6 +17,14 @@ public class Client extends Beneficiaire {
     public String getRoleLibelle() { return "Client"; }
 
     @Override
+    public String[] getChampsCsv() {
+        String[] champs = super.getChampsCsv();
+        champs[2] = String.valueOf(points != null ? points : 0);
+        champs[3] = nombreCsv(economies);
+        return champs;
+    }
+
+    @Override
     public Integer getMaxReservations() { return MAX_RESERVATIONS; }
 
 

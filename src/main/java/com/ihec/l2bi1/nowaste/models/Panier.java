@@ -74,6 +74,12 @@ public abstract class Panier implements Valorisable {
 
     public abstract Double calculerPrix();
 
+    /** Type ecrit dans paniers.csv ; redefini par chaque sous-classe (remplace une chaine de instanceof). */
+    public String getTypeCsv() { return "PANIER"; }
+
+    /** Taux de remise ecrit dans paniers.csv ; 0 par defaut, redefini par PanierReduit. */
+    public Double getTauxRemiseCsv() { return 0.0; }
+
     public Boolean estReservablePar(Beneficiaire b) {
         if (b == null) {
             return false;

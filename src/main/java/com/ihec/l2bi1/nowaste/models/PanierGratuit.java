@@ -12,6 +12,9 @@ public class PanierGratuit extends Panier {
     }
 
     @Override
+    public String getTypeCsv() { return "GRATUIT"; }
+
+    @Override
     public Double calculerPrix() {
         return 0.0;
     }

@@ -20,6 +20,26 @@ public abstract class User {
 
     public abstract String getRoleLibelle();
 
+    /**
+     * Champs propres au role ecrits dans utilisateurs.csv, dans cet ordre :
+     * nomCommerce, adresse, points, economies, absences, kgSauves, co2Evite, nbPaniers, dateFinSuspension.
+     * Par defaut tous vides ; chaque sous-classe complete ses colonnes (polymorphisme, sans instanceof).
+     */
+    public String[] getChampsCsv() {
+        return new String[] {"", "", "", "", "", "", "", "", ""};
+    }
+
+    /** Conversion sure vers Commercant : renvoie null si le compte n'en est pas un (remplace un instanceof). */
+    public Commercant enTantQueCommercant() { return null; }
+
+    /** Conversion sure vers Beneficiaire : renvoie null si le compte n'en est pas un (remplace un instanceof). */
+    public Beneficiaire enTantQueBeneficiaire() { return null; }
+
+    /** Nombre decimal au format du fichier CSV (virgule). */
+    protected static String nombreCsv(Double valeur) {
+        return valeur == null ? "0" : String.valueOf(valeur).replace(".", ",");
+    }
+
     /** Refuse une valeur vide ou contenant un caractere qui casserait le fichier CSV (';' ou saut de ligne). */
     private static String verifierTexteCsv(String valeur, String nomChamp) {
         if (valeur == null || valeur.isBlank()) {

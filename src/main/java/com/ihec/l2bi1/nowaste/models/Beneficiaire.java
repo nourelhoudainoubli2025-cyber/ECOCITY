@@ -47,6 +47,20 @@ public abstract class Beneficiaire extends User implements Valorisable {
         return false;
     }
 
+    @Override
+    public Beneficiaire enTantQueBeneficiaire() { return this; }
+
+    @Override
+    public String[] getChampsCsv() {
+        String[] champs = super.getChampsCsv();
+        champs[4] = String.valueOf(absences != null ? absences : 0);
+        champs[5] = nombreCsv(kgSauves);
+        champs[6] = nombreCsv(co2Evite);
+        champs[7] = String.valueOf(nbPaniers != null ? nbPaniers : 0);
+        champs[8] = dateFinSuspension != null ? dateFinSuspension.toString() : "";
+        return champs;
+    }
+
     public abstract Integer getMaxReservations();
 
     public Boolean estPrioritaire() { return false; }

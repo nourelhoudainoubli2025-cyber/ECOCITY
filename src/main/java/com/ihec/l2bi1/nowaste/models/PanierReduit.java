@@ -16,6 +16,12 @@ public class PanierReduit extends Panier {
     }
 
     @Override
+    public String getTypeCsv() { return "REDUIT"; }
+
+    @Override
+    public Double getTauxRemiseCsv() { return tauxRemise != null ? tauxRemise : 0.0; }
+
+    @Override
     public Double calculerPrix() {
         if (this.prixInitial == null) {
             return 0.0;

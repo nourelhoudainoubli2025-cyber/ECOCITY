@@ -14,6 +14,17 @@ public class Commercant extends User {
     @Override
     public String getRoleLibelle() { return "Commercant"; }
 
+    @Override
+    public Commercant enTantQueCommercant() { return this; }
+
+    @Override
+    public String[] getChampsCsv() {
+        String[] champs = super.getChampsCsv();
+        champs[0] = nomCommerce == null ? "" : nomCommerce;
+        champs[1] = adresse == null ? "" : adresse;
+        return champs;
+    }
+
     public String getNomCommerce() { return nomCommerce; }
     public void setNomCommerce(String nomCommerce) { this.nomCommerce = nomCommerce; }
     public String getAdresse() { return adresse; }
