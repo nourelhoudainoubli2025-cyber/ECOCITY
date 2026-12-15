@@ -56,7 +56,6 @@ public class GestionReservations implements IGestionReservations {
     //CRUD
     @Override
     public void ajouter(Reservation r) {
-        // TODO (Nour)
         if (r == null) {
             throw new IllegalArgumentException("La reservation ne peut pas etre null.");
         }
@@ -71,7 +70,6 @@ public class GestionReservations implements IGestionReservations {
 
     @Override
     public void modifier(Reservation r) {
-        // TODO (Nour)
         if (r == null || r.getId() == null) {
             throw new IllegalArgumentException("Reservation invalide pour modification.");
         }
@@ -85,7 +83,6 @@ public class GestionReservations implements IGestionReservations {
 
     @Override
     public void supprimer(Integer id) {
-        // TODO (Nour)
         Reservation existante = rechercher(id);
         if (existante != null) {
             this.reservations.remove(existante);
@@ -95,7 +92,6 @@ public class GestionReservations implements IGestionReservations {
 
     @Override
     public Reservation rechercher(Integer id) {
-        // TODO (Nour)
         if (id == null) {
             return null;
         }
@@ -108,13 +104,11 @@ public class GestionReservations implements IGestionReservations {
 
     @Override
     public ArrayList<Reservation> lister() {
-        // TODO (Nour)
         return new ArrayList<>(this.reservations);
     }
     //Reservation
     @Override
     public Reservation reserver(Beneficiaire b, Panier p) throws ReservationRefuseeException {
-        // TODO (Nour)
         if (b == null || p == null) {
             throw new ReservationRefuseeException("Beneficiaire ou panier invalide.");
         }
@@ -147,7 +141,6 @@ public class GestionReservations implements IGestionReservations {
     //annulation
     @Override
     public void annulerReservation(Reservation r) {
-        // TODO (Nour)
         if (r == null || !Reservation.STATUT_ACTIVE.equals(r.getStatut())) {
             return;
         }
@@ -163,7 +156,6 @@ public class GestionReservations implements IGestionReservations {
 
     @Override
     public Boolean confirmerRetrait(Reservation r, String code, Commercant c) {
-        // TODO (nour)
         if (r == null || c == null || r.getPanier() == null) {
             return false;
         }
@@ -187,7 +179,6 @@ public class GestionReservations implements IGestionReservations {
 
     @Override
     public void traiterAbsences() {
-        // TODO (Nour)
         LocalDateTime maintenant = LocalDateTime.now();
         boolean modifie = false;
         for (Reservation r : this.reservations) {
@@ -211,7 +202,6 @@ public class GestionReservations implements IGestionReservations {
 
     @Override
     public ArrayList<Reservation> listerParBeneficiaire(Beneficiaire b) {
-        // TODO (Nour)
         ArrayList<Reservation> resultat = new ArrayList<>();
         if (b == null || b.getId() == null) {
             return resultat;
@@ -225,7 +215,6 @@ public class GestionReservations implements IGestionReservations {
 
     @Override
     public ArrayList<Reservation> listerParPanier(Panier p) {
-        // TODO (Nour)
         ArrayList<Reservation> resultat = new ArrayList<>();
         if (p == null || p.getId() == null) {
             return resultat;
@@ -239,7 +228,6 @@ public class GestionReservations implements IGestionReservations {
 
     @Override
     public Integer compterActives(Beneficiaire b) {
-        // TODO (Nour)
         int total = 0;
         for (Reservation r : listerParBeneficiaire(b)) {
             if (Reservation.STATUT_ACTIVE.equals(r.getStatut())) {

@@ -34,7 +34,6 @@ public class Reservation implements Exportable, Valorisable {
     }
 
     public Boolean confirmerRetrait(String code) {
-        // TODO (Nour)
         if (!STATUT_ACTIVE.equals(this.statut)) {
             return false;
         }
@@ -46,19 +45,16 @@ public class Reservation implements Exportable, Valorisable {
         return true;    }
 
     public void annuler() {
-        // TODO (Nour)
         if (STATUT_ACTIVE.equals(this.statut)) {
             this.statut = STATUT_ANNULEE;
         }
     }
 
     public Integer calculerPointsGagnes() {
-        // TODO (Nour)
         return 10 + (int) Math.round(calculerKgSauves());
     }
 
     public Double calculerEconomie() {
-        // TODO (Nour)
         if (this.panier == null || this.panier.getPrixInitial() == null) {
             return 0.0;
         }
@@ -68,19 +64,16 @@ public class Reservation implements Exportable, Valorisable {
 
     @Override
     public Double calculerKgSauves() {
-        // TODO (Nour)
         return (this.panier != null) ? this.panier.calculerKgSauves() : 0.0;
     }
 
     @Override
     public Double calculerCO2Evite() {
-        // TODO (Nour)
         return calculerKgSauves() * Valorisable.FACTEUR_CO2_PAR_KG;
     }
 //Ligne d'export sous la forme : Date;Commerce;Type;Poids;Prix;Economie;CO2;Points
     @Override
     public String toCsv() {
-        // TODO (Nour)
         LocalDateTime date = (this.dateRetrait != null) ? this.dateRetrait : this.dateReservation;
         String commerce = (this.panier != null && this.panier.getCommercant() != null)
                 ? this.panier.getCommercant().getNomCommerce() : "";

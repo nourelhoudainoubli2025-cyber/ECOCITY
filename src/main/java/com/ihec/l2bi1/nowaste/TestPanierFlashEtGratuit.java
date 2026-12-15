@@ -28,7 +28,7 @@ public class TestPanierFlashEtGratuit {
         }
     }
 
-    static void main(String[] args) {
+    static void main(String[] args){
         LocalDateTime maintenant = LocalDateTime.now();
         LocalDate demain = LocalDate.now().plusDays(1);
 

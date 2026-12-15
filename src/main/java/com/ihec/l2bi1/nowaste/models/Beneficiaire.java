@@ -26,7 +26,6 @@ public abstract class Beneficiaire extends User implements Valorisable {
     }
 
     public void ajouterAbsence() {
-        // TODO (nourelhouda)
         this.absences = (this.absences == null ? 0 : this.absences) + 1;
         if (this.absences >= MAX_ABSENCES && this.dateFinSuspension == null) {
             this.dateFinSuspension = LocalDateTime.now().plusDays(DUREE_SUSPENSION_JOURS);
@@ -34,7 +33,6 @@ public abstract class Beneficiaire extends User implements Valorisable {
     }
 
     public Boolean estSuspendu() {
-        // TODO (Nourelhouda)
         if (this.dateFinSuspension == null) {
             return false;
         }
@@ -70,7 +68,6 @@ public abstract class Beneficiaire extends User implements Valorisable {
     public Boolean collecteExpires() { return false; }
 
     public void recevoirImpact(Double kg, Double co2, Double economie, Integer points) {
-        // TODO (Nourelhouda)
         this.kgSauves = (this.kgSauves == null ? 0.0 : this.kgSauves) + (kg == null ? 0.0 : kg);
         this.co2Evite = (this.co2Evite == null ? 0.0 : this.co2Evite) + (co2 == null ? 0.0 : co2);
         this.nbPaniers = (this.nbPaniers == null ? 0 : this.nbPaniers) + 1;
