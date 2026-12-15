@@ -25,6 +25,7 @@ import com.ihec.l2bi1.nowaste.models.Beneficiaire;
 import com.ihec.l2bi1.nowaste.models.Client;
 import com.ihec.l2bi1.nowaste.models.Exportable;
 import com.ihec.l2bi1.nowaste.models.Reservation;
+import com.ihec.l2bi1.nowaste.models.Valorisable;
 
 /**
  * Tableau de bord d'impact d'un bénéficiaire : kilos sauvés ou valorisés, CO2
@@ -122,7 +123,17 @@ public class VueTableauBordImpact {
         }
 
         try {
-            tableHistorique.setItems(FXCollections.observableArrayList(listerRecuperees()));
+            ArrayList<Reservation> liste = listerRecuperees();
+            tableHistorique.setItems(FXCollections.observableArrayList(liste));
+
+            double totalKg = 0.0;
+            double totalCo2 = 0.0;
+            for (Valorisable v : liste) {
+                totalKg += v.calculerKgSauves();
+                totalCo2 += v.calculerCO2Evite();
+            }
+            afficherMessage("Total de la liste : " + OutilsVue.poids(totalKg)
+                    + " | CO2 évité : " + OutilsVue.poids(totalCo2));
         } catch (Exception e) {
             afficherMessage("Impossible de charger l'historique : " + OutilsVue.motif(e));
         }
